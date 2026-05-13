@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeniorCare - Servicios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark sc-navbar">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/"><i class="bi bi-heart-pulse-fill me-2"></i>SeniorCare</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto gap-2">
+                <li class="nav-item"><a class="nav-link" href="/"><i class="bi bi-house-fill me-1"></i>Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="/adultos"><i class="bi bi-people-fill me-1"></i>Adultos Mayores</a></li>
+                <li class="nav-item"><a class="nav-link" href="/cuidadores"><i class="bi bi-person-badge-fill me-1"></i>Cuidadores</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/solicitudes"><i class="bi bi-clipboard2-check-fill me-1"></i>Servicios</a></li>
+                <li class="nav-item"><a class="nav-link" href="/salud"><i class="bi bi-activity me-1"></i>Salud</a></li>
+                <li class="nav-item"><a class="nav-link" href="/alertas"><i class="bi bi-bell-fill me-1"></i>Alertas</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h1 class="h2 mb-0"><i class="bi bi-clipboard2-check-fill me-2 text-primary"></i>Solicitudes de Servicio</h1>
+            <p class="text-muted mb-0"><span th:text="${pendientes}">0</span> solicitudes pendientes de atencion</p>
+        </div>
+        <a href="/solicitudes/nueva" class="btn btn-primary btn-lg">
+            <i class="bi bi-plus-circle-fill me-2"></i>Nueva Solicitud
+        </a>
+    </div>
+
+    <div th:if="${mensaje}" class="alert alert-success alert-dismissible fade show">
+        <i class="bi bi-check-circle-fill me-2"></i><span th:text="${mensaje}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div class="d-flex gap-2 mb-4 flex-wrap">
+        <a href="/solicitudes" class="btn btn-lg" th:classappend="${estadoFiltro == null} ? 'btn-primary' : 'btn-outline-primary'">Todas</a>
+        <a href="/solicitudes?estado=PENDIENTE" class="btn btn-lg" th:classappend="${estadoFiltro == 'PENDIENTE'} ? 'btn-warning' : 'btn-outline-warning'">Pendientes</a>
+        <a href="/solicitudes?estado=EN_PROCESO" class="btn btn-lg" th:classappend="${estadoFiltro == 'EN_PROCESO'} ? 'btn-info' : 'btn-outline-info'">En Proceso</a>
+        <a href="/solicitudes?estado=COMPLETADO" class="btn btn-lg" th:classappend="${estadoFiltro == 'COMPLETADO'} ? 'btn-success' : 'btn-outline-success'">Completadas</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(solicitudes)}" class="alert alert-info">
+        <i class="bi bi-info-circle-fill me-2"></i>No hay solicitudes con ese filtro.
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle sc-tabla" th:if="${!#lists.isEmpty(solicitudes)}">
+            <thead>
+                <tr>
+                    <th>Adulto Mayor</th>
+                    <th>Tipo de Servicio</th>
+                    <th>Descripcion</th>
+                    <th>Fecha</th>
+                    <th>Cuidador</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="sol : ${solicitudes}">
+                    <td>
+                        <a th:href="@{/adultos/{id}(id=${sol.adultoMayor.id})}" class="fw-bold text-decoration-none"
+                           th:text="${sol.adultoMayor.nombre}">Nombre</a>
+                    </td>
+                    <td>
+                        <span class="badge bg-primary fs-6" th:text="${sol.tipoServicio}">TIPO</span>
+                    </td>
+                    <td th:text="${sol.descripcion}">Descripcion</td>
+                    <td th:text="${sol.fechaSolicitud}">Fecha</td>
+                    <td th:text="${sol.cuidador != null} ? ${sol.cuidador.nombre} : 'Sin asignar'">Cuidador</td>
+                    <td>
+                        <span class="badge fs-6"
+                              th:classappend="${sol.estado == 'PENDIENTE'} ? 'bg-warning text-dark' : (${sol.estado == 'EN_PROCESO'} ? 'bg-info' : 'bg-success')"
+                              th:text="${sol.estado}">ESTADO</span>
+                    </td>
+                    <td>
+                        <div class="d-flex gap-1">
+                            <form th:action="@{/solicitudes/cambiar-estado/{id}(id=${sol.id})}" method="post" class="d-inline">
+                                <select name="estado" class="form-select form-select-sm"
+                                        onchange="this.form.submit()" style="min-width:130px">
+                                    <option value="PENDIENTE" th:selected="${sol.estado == 'PENDIENTE'}">Pendiente</option>
+                                    <option value="EN_PROCESO" th:selected="${sol.estado == 'EN_PROCESO'}">En Proceso</option>
+                                    <option value="COMPLETADO" th:selected="${sol.estado == 'COMPLETADO'}">Completado</option>
+                                </select>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<footer class="sc-footer text-white text-center py-3 mt-5">
+    <p class="mb-0 small"><i class="bi bi-heart-pulse-fill me-2"></i>SeniorCare &mdash; IPCHILE 2024</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

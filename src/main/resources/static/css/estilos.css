@@ -1,0 +1,267 @@
+/* Estilos SeniorCare */
+
+:root {
+    --azul:        #1565C0;
+    --azul-hover:  #0D47A1;
+    --verde:       #2E7D32;
+    --verde-hover: #1B5E20;
+    --rojo:        #C62828;
+    --naranja:     #E65100;
+    --gris-claro:  #F5F5F5;
+    --gris-borde:  #E0E0E0;
+    --texto:       #212121;
+    --texto-suave: #616161;
+}
+
+body {
+    font-size: 18px;
+    color: var(--texto);
+    background-color: #FAFAFA;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.7;
+}
+
+/* navbar */
+.sc-navbar {
+    background-color: var(--azul) !important;
+    padding: 12px 0;
+}
+
+.sc-navbar .navbar-brand {
+    font-size: 1.5rem;
+}
+
+.sc-navbar .nav-link {
+    font-size: 1.05rem;
+    padding: 8px 12px !important;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.sc-navbar .nav-link:hover,
+.sc-navbar .nav-link.active {
+    background-color: rgba(255,255,255,0.15);
+    color: #fff !important;
+}
+
+/* botones */
+.btn {
+    font-size: 1.05rem;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-lg {
+    font-size: 1.15rem;
+    padding: 14px 28px;
+    border-radius: 10px;
+}
+
+.btn-primary {
+    background-color: var(--azul) !important;
+    border-color: var(--azul) !important;
+    color: #fff !important;
+}
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--azul-hover) !important;
+    border-color: var(--azul-hover) !important;
+    box-shadow: 0 4px 12px rgba(21, 101, 192, 0.35);
+}
+
+.btn-outline-primary {
+    color: var(--azul) !important;
+    border-color: var(--azul) !important;
+    border-width: 2px !important;
+}
+.btn-outline-primary:hover {
+    background-color: var(--azul) !important;
+    color: #fff !important;
+}
+
+.btn-outline-danger {
+    border-width: 2px !important;
+}
+
+/* formularios */
+.form-control, .form-select {
+    font-size: 1.1rem;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 2px solid var(--gris-borde);
+    color: var(--texto);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--azul);
+    box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.2);
+}
+
+.form-control-lg, .form-select-lg {
+    font-size: 1.2rem;
+    padding: 14px 18px;
+}
+
+.form-label {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--texto);
+    margin-bottom: 8px;
+}
+
+/* hero */
+.sc-hero {
+    background: linear-gradient(135deg, var(--azul), #1A237E);
+    padding: 80px 0;
+}
+
+.sc-stats-bar {
+    background-color: #fff;
+    border-bottom: 2px solid var(--gris-borde);
+    padding: 24px 0;
+}
+
+.stat-numero {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--azul);
+    line-height: 1.1;
+}
+
+/* cards */
+.card {
+    border: 1px solid var(--gris-borde);
+    border-top: 4px solid var(--azul);
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+}
+
+.sc-card-header {
+    background-color: var(--azul);
+    border-radius: 8px 8px 0 0 !important;
+}
+
+.sc-alerta-activa {
+    border-left: 6px solid var(--rojo) !important;
+    border-top-color: var(--rojo) !important;
+    background-color: #FFF3F3;
+}
+
+.sc-alerta-card {
+    border-top-color: var(--rojo) !important;
+}
+
+/* tabla */
+.sc-tabla {
+    font-size: 1.05rem;
+}
+
+.sc-tabla thead {
+    background-color: var(--azul);
+    color: #fff;
+    font-size: 1rem;
+}
+
+.sc-tabla tbody tr:hover {
+    background-color: #E8F0FE;
+}
+
+.sc-tabla td, .sc-tabla th {
+    padding: 14px 12px;
+    vertical-align: middle;
+}
+
+.sc-servicio-card {
+    background-color: #fff;
+    border: 1px solid var(--gris-borde);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.sc-servicio-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.sc-vital-box {
+    background-color: var(--gris-claro);
+    border: 1px solid var(--gris-borde);
+}
+
+.sc-emergencia {
+    background-color: #FFF3F3;
+    border: 2px solid #FFCDD2;
+}
+
+.seccion-titulo {
+    position: relative;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+.seccion-titulo::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 50px; height: 4px;
+    background-color: var(--naranja);
+    border-radius: 2px;
+}
+
+.badge {
+    font-size: 0.85rem;
+    padding: 6px 10px;
+}
+
+.bg-primary {
+    background-color: var(--azul) !important;
+}
+
+.sc-footer {
+    background-color: #1A237E;
+    font-size: 1rem;
+}
+
+.nav-tabs .nav-link {
+    font-size: 1.1rem;
+    padding: 12px 20px;
+    color: var(--texto-suave);
+    border-radius: 8px 8px 0 0;
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--azul);
+    font-weight: 700;
+    border-bottom: 3px solid var(--azul);
+}
+
+.alert {
+    font-size: 1.05rem;
+    padding: 16px 20px;
+    border-radius: 10px;
+}
+
+.sc-avatar i {
+    line-height: 1;
+}
+
+/* login */
+.sc-login-bg {
+    background: linear-gradient(135deg, var(--azul), #1A237E);
+}
+
+.sc-credenciales {
+    background-color: var(--gris-claro);
+    border: 1px solid var(--gris-borde);
+}
+
+@media (max-width: 768px) {
+    body { font-size: 16px; }
+    .btn-lg { font-size: 1.1rem; padding: 13px 22px; }
+    .stat-numero { font-size: 2.2rem; }
+    .sc-hero { padding: 50px 0; }
+}
